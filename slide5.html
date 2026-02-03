@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>첫 거래 시작하기</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            background-color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Left Panel - Content */
+        .left-panel {
+            flex: 1.3;
+            padding: 60px 70px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: #4c6ef5;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(76, 110, 245, 0.3);
+        }
+
+        .main-title {
+            font-size: 44px;
+            font-weight: 800;
+            color: #1a202c;
+            margin: 0 0 8px 0;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            font-size: 18px;
+            color: #718096;
+            margin: 0 0 40px 0;
+            font-weight: 400;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: #c3dafe;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Color variants for cards */
+        .card-blue .icon-box { background-color: #ebf8ff; color: #3182ce; }
+        .card-purple .icon-box { background-color: #faf5ff; color: #805ad5; }
+        .card-green .icon-box { background-color: #f0fff4; color: #38a169; }
+        .card-orange .icon-box { background-color: #fffaf0; color: #dd6b20; }
+
+        /* Tip Box */
+        .tip-box {
+            margin-top: auto;
+            background-color: #f7fafc;
+            border-left: 4px solid #4c6ef5;
+            padding: 16px 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .tip-content strong {
+            display: block;
+            color: #2d3748;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        
+        .tip-content p {
+            margin: 0;
+            color: #4a5568;
+            font-size: 13px;
+        }
+
+        /* Right Panel - Visual */
+        .right-panel {
+            flex: 0.9;
+            background-color: #f8fafc;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-left: 1px solid #edf2f7;
+        }
+
+        .bg-gradient-circle {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .circle-1 {
+            background-color: #c3dafe;
+            top: -150px;
+            right: -150px;
+        }
+        
+        .circle-2 {
+            background-color: #e9d8fd;
+            bottom: -150px;
+            left: -100px;
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            background-color: #fff;
+            border-radius: 40px;
+            border: 8px solid #1a202c;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            z-index: 10;
+            transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .phone-mockup:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 24px;
+            background-color: #1a202c;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 20;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #fff;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background-color: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            font-weight: 700;
+            font-size: 14px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 20;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge-btc { top: 120px; left: 40px; }
+        .badge-eth { bottom: 120px; right: 40px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}</style></head>
+<body style="">
+<div class="slide-container">
+<!-- Left Panel -->
+<div class="left-panel">
+<div>
+<span class="step-badge">STEP 02</span><h1 class="main-title">첫 거래 시작하기</h1>
+<p class="sub-title">Getting Started with Your First Transaction</p>
+</div>
+<!-- Feature Grid -->
+<div class="feature-grid">
+<!-- Card 1: Receive -->
+<div class="feature-card card-blue">
+<div class="card-header">
+<div class="icon-box">
+<i class="fas fa-arrow-down"></i>
+</div>
+<h3 class="card-title">입금 (Receive)</h3>
+</div>
+<p class="card-desc">입금받을 네트워크를 선택하고 주소를 복사하거나 QR코드를 공유하세요.</p>
+</div>
+<!-- Card 2: Send -->
+<div class="feature-card card-purple">
+<div class="card-header">
+<div class="icon-box">
+<i class="fas fa-paper-plane"></i>
+</div>
+<h3 class="card-title">송금 (Send)</h3>
+</div>
+<p class="card-desc">수신 주소와 금액을 입력하고 네트워크 수수료(Gas) 확인 후 전송합니다.</p>
+</div>
+<!-- Card 3: Add Assets -->
+<div class="feature-card card-green">
+<div class="card-header">
+<div class="icon-box">
+<i class="fas fa-plus"></i>
+</div>
+<h3 class="card-title">토큰 추가 (Add)</h3>
+</div>
+<p class="card-desc">'Add assets' 버튼을 눌러 목록에 보이지 않는 토큰을 추가할 수 있습니다.</p>
+</div>
+<!-- Card 4: Swap -->
+<div class="feature-card card-orange">
+<div class="card-header">
+<div class="icon-box">
+<i class="fas fa-exchange-alt"></i>
+</div>
+<h3 class="card-title">스왑 (Swap)</h3>
+</div>
+<p class="card-desc">Exchange 탭에서 다른 암호화폐로 즉시 교환할 수 있습니다.</p>
+</div>
+</div>
+<!-- Pro Tip -->
+<div class="tip-box">
+<i class="fas fa-lightbulb" style="color: #4c6ef5; font-size: 20px; margin-top: 2px;"></i>
+<div class="tip-content">
+<strong>안전한 거래를 위한 Tip</strong>
+<p>처음 전송할 때는 소액으로 먼저 테스트하여 정상적으로 도착하는지 확인한 후 본 금액을 전송하세요. 네트워크(Chain) 일치 여부를 반드시 확인해야 합니다.</p>
+</div>
+</div>
+</div>
+<!-- Right Panel -->
+<div class="right-panel">
+<!-- Abstract Background -->
+<div class="bg-gradient-circle circle-1"></div>
+<div class="bg-gradient-circle circle-2"></div>
+<!-- Phone Mockup -->
+<div class="phone-mockup">
+<div class="phone-notch"></div>
+<img alt="Daipha Wallet Balance Screen" class="phone-screen" src="https://www.genspark.ai/api/files/s/hDGhDH3z" data-height-listener-added="true">
+</div>
+<!-- Floating Badges -->
+<div class="floating-badge badge-btc">
+<i class="fab fa-bitcoin" style="color: #f7931a; font-size: 20px;"></i>
+<span>Bitcoin</span>
+</div>
+<div class="floating-badge badge-eth">
+<i class="fab fa-ethereum" style="color: #627eea; font-size: 20px;"></i>
+<span>Ethereum</span>
+</div>
+</div>
+</div>
+
+</body></html>

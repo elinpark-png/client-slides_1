@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="ko" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>지갑 생성하기</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+        body { margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; overflow: hidden; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+        /* Left Content Area */
+        .left-panel {
+            flex: 1.15;
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 10;
+            background-color: white;
+        }
+        .header-tag {
+            display: inline-block;
+            background-color: #eef2ff;
+            color: #4c6ef5;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .slide-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a202c;
+            line-height: 1.2;
+            margin: 0 0 6px 0;
+        }
+        .slide-subtitle {
+            font-size: 15px;
+            color: #718096;
+            margin: 0 0 20px 0;
+            font-weight: 400;
+        }
+        
+        /* Steps Styles */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .step-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background-color: #4c6ef5;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(76, 110, 245, 0.3);
+            margin-top: 2px;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-content h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0 0 2px 0;
+        }
+        .step-content p {
+            font-size: 12.5px;
+            color: #4a5568;
+            margin: 0;
+            line-height: 1.4;
+            word-break: keep-all;
+        }
+        
+        /* Right Visual Area */
+        .right-panel {
+            flex: 0.85;
+            position: relative;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        /* Floating Screen Style (No Bezel) */
+        .floating-screen {
+            width: 320px; /* Adjusted for better visibility */
+            height: auto;
+            max-height: 680px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background-color: transparent;
+            transform: translateY(10px); /* Slight visual balance */
+        }
+
+        .floating-screen img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+        
+        /* Inline Icon Style */
+        .inline-icon {
+            display: inline-block;
+            width: 36px;
+            height: auto;
+            vertical-align: middle;
+            margin: 0 4px;
+            border-radius: 4px;
+        }
+
+        /* Warning Text Style */
+        .warning-text {
+            color: #e53e3e;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 1px;
+            font-size: 12.5px !important;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mr-1{margin-right:0.25rem}</style></head>
+<body style="">
+<div class="slide-container">
+<!-- Left Side: Text Content -->
+<div class="left-panel">
+<div class="header-tag">STEP 01</div>
+<h1 class="slide-title">지갑 생성하기</h1>
+<p class="slide-subtitle">Create New Wallet</p>
+<div class="steps-container">
+<!-- Step 1 -->
+<div class="step-item">
+<div class="step-number">1</div>
+<div class="step-content">
+<h3>웹사이트 접속 및 앱 실행</h3>
+<p style="margin-bottom: 2px;"><strong>1-1.</strong> Chrome 앱스토어에서 Daipha Wallet을 검색하여 <strong>Chrome에 추가</strong>를 클릭하여 설치합니다.</p>
+<p><strong>1-2.</strong> 크롬 상단에 확장프로그램 아이콘<img alt="extension icon" class="inline-icon" src="https://www.genspark.ai/api/files/s/VpDVV0RC" data-height-listener-added="true">이 생성되면 클릭하여 <strong>Create a wallet</strong>을 선택합니다.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="step-item">
+<div class="step-number">2</div>
+<div class="step-content">
+<h3>새 지갑 만들기 선택</h3>
+<p>초기 화면에서 <strong>[Create New Wallet]</strong> 버튼을 탭하여 새로운 지갑 생성 프로세스를 시작합니다.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="step-item">
+<div class="step-number">3</div>
+<div class="step-content">
+<h3>비밀번호 설정</h3>
+<p>비밀번호 생성 규칙(최소 8자, 대소문자 포함 등)을 확인하고 안전한 비밀번호를 입력한 후 Next 버튼을 클릭합니다.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="step-item">
+<div class="step-number">4</div>
+<div class="step-content">
+<h3>니모닉 구문 백업 (Mnemonic Phrase)</h3>
+<p>15개의 단어 복구 구문을 안전한 장소에 기록합니다. (다음 페이지 유의사항 참고) 이 구문은 자산 접근에 필수적이며 분실 시 복구가 불가능합니다.</p>
+<p class="warning-text"><i class="fas fa-exclamation-triangle mr-1"></i><span style="color: rgb(225, 83, 76);"> 경고: 분실 시 영원히 자산을 잃게 됩니다.</span></p>
+<p style="margin-top: 1px;">Backup now 버튼을 클릭하면 15개의 복구 단어가 순서대로 표시됩니다. 이 단어들을 순서대로 정확하게 기록한 후 Next 버튼을 클릭하여 진행합니다.</p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="step-item">
+<div class="step-number">5</div>
+<div class="step-content">
+<h3>니모닉 구문 확인 (Confirm Phrase)</h3>
+<p>기록한 복구 구문을 확인하기 위해 시스템이 요청하는 4개의 특정 단어(예: 3번째, 7번째, 9번째, 11번째)를 순서대로 입력합니다. 구문을 정확하게 입력하면 첨부 화면처럼 지갑이 생성됩니다.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Visual -->
+<div class="right-panel">
+<!-- Floating Screen (Clean Style) -->
+<div class="floating-screen">
+<img alt="Daipha Wallet Dashboard" src="https://www.genspark.ai/api/files/s/msvbGnBO" data-height-listener-added="true">
+</div>
+</div>
+</div>
+
+</body></html>
